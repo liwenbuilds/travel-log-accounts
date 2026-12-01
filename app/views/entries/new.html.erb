@@ -1,0 +1,16 @@
+<h1>New entry in <%= @place["name"] %></h1>
+
+<form action="/entries" method="post">
+  <input type="hidden" name="place_id" value="<%= @place["id"] %>">
+
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title">
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description"></textarea>
+
+  <label for="occurred_on">Day it happened</label>
+  <input type="date" id="occurred_on" name="occurred_on">
+
+  <button>Add entry</button>
+</form>

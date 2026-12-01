@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Travel log</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application" %>
+  </head>
+
+  <body>
+    <nav>
+      <a href="/">Home</a> |
+      <a href="/places">Places</a> |
+      <% if @current_user %>
+        <%= @current_user["first_name"] %> |
+        <a href="/logout">Log out</a>
+      <% else %>
+        <a href="/users/new">Sign up</a> |
+        <a href="/login">Log in</a>
+      <% end %>
+    </nav>
+
+    <% if flash["notice"] %>
+      <p><em><%= flash["notice"] %></em></p>
+    <% end %>
+
+    <%= yield %>
+  </body>
+</html>
